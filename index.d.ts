@@ -527,6 +527,30 @@ export class AML extends _ApiParent {
 }
 
 /**
+ * KYB (Know Your Business) API client. Verifies a business from its
+ * registration/incorporation document: extracts the company details, checks
+ * official company registries, screens against sanctions/PEP watchlists, and
+ * returns directors and owners to verify.
+ */
+export class KYB extends _ApiParent {
+  /**
+   * Verify a business from its registration/incorporation document and/or
+   * known identifiers.
+   * @param document Registration/incorporation document (file path, raw base64, URL, or data URL).
+   * @param legalName Registered legal name of the business.
+   * @param legalNameLocal Registered legal name in the local language/script.
+   * @param registrationNumber Company registration / incorporation number.
+   * @param taxNumber Business tax number.
+   * @param lei Legal Entity Identifier (LEI).
+   * @param country Two-letter ISO country code where the business is registered.
+   * @param state State/province where the business is registered.
+   * @param entityType Business entity type.
+   * @returns The parsed API response.
+   */
+  verify(document?: string, legalName?: string, legalNameLocal?: string, registrationNumber?: string, taxNumber?: string, lei?: string, country?: string, state?: string, entityType?: string): Promise<ApiResponse>;
+}
+
+/**
  * Profile API client. Manages stored KYC profiles on your account
  * (list, retrieve, create, update, delete and export).
  */
@@ -633,6 +657,7 @@ declare const IdAnalyzer: {
   Transaction: typeof Transaction;
   Docupass: typeof Docupass;
   AML: typeof AML;
+  KYB: typeof KYB;
   ProfileAPI: typeof ProfileAPI;
   Webhook: typeof Webhook;
   Account: typeof Account;
