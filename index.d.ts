@@ -534,20 +534,13 @@ export class AML extends _ApiParent {
  */
 export class KYB extends _ApiParent {
   /**
-   * Verify a business from its registration/incorporation document and/or
-   * known identifiers.
-   * @param document Registration/incorporation document (file path, raw base64, URL, or data URL).
-   * @param legalName Registered legal name of the business.
-   * @param legalNameLocal Registered legal name in the local language/script.
-   * @param registrationNumber Company registration / incorporation number.
-   * @param taxNumber Business tax number.
-   * @param lei Legal Entity Identifier (LEI).
-   * @param country Two-letter ISO country code where the business is registered.
-   * @param state State/province where the business is registered.
-   * @param entityType Business entity type.
+   * Verify a business from its registration/incorporation document. A document
+   * is required; an optional profile selects the KYC profile.
+   * @param document Registration/incorporation document (file path, raw base64, URL, or data URL). Required.
+   * @param profile Optional KYC profile to apply.
    * @returns The parsed API response.
    */
-  verify(document?: string, legalName?: string, legalNameLocal?: string, registrationNumber?: string, taxNumber?: string, lei?: string, country?: string, state?: string, entityType?: string): Promise<ApiResponse>;
+  verify(document: string, profile?: string): Promise<ApiResponse>;
 }
 
 /**
