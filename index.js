@@ -3,7 +3,7 @@
  *
  * Re-exports every public class and helper from the SDK as a single namespace
  * object: `Profile`, `Biometric`, `Contract`, `Scanner`, `Transaction`,
- * `Docupass`, `AML`, `ProfileAPI`, `Webhook`, `Account`, `SetEndpoint`,
+ * `Docupass`, `AML`, `KYB`, `ProfileAPI`, `Webhook`, `Account`, `SetEndpoint`,
  * `APIError` and `InvalidArgumentException`.
  *
  * @module idanalyzer2
