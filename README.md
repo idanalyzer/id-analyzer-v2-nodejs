@@ -63,13 +63,14 @@ await aml.search("John Smith", "", 0, "US")      // POST /aml
 await aml.searchV3("John Smith", "", 10, 1)      // POST /amlv3
 
 // KYB — business verification
-// Verify a business from its registration/incorporation document: extract
-// details, check official company registries, screen against sanctions/PEP,
-// and return directors/owners to verify.
+// Verify a business from its registration/incorporation document. A document is
+// required; an optional profile selects the KYC profile. The service extracts
+// details, checks official company registries, screens against sanctions/PEP,
+// and returns directors/owners to verify.
 const { KYB } = IdAnalyzer
 const kyb = new KYB("YOUR_API_KEY")
-await kyb.verify("registration.jpg")                                    // from a document
-await kyb.verify("", "ACME CORPORATION", "", "12345678", "", "", "US")  // from known details
+await kyb.verify("registration.jpg")                     // document required
+await kyb.verify("registration.jpg", "security_medium")  // optional profile
 
 // DocuPass — hosted remote verification link
 const { Docupass } = IdAnalyzer
